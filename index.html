@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 台灣歷史時空冒險：重返未來</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="error-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#991b1b;color:#fff;padding:8px 12px;z-index:999;font-size:13px;"></div>
+
+  <header id="hud">
+    <div id="stage-display">第一站：台南・安平古堡</div>
+    <div class="hud-right">
+      <span id="gender-display">旅人：未選擇</span>
+      <span id="score-display">分數：0</span>
+      <span id="lives-display">剩餘機會：❤️❤️❤️❤️</span>
+    </div>
+  </header>
+
+  <div id="screen-flash"></div>
+  <div id="toast-msg"></div>
+
+  <div id="intro-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h1>⏳ 意外墜入時空：3D 台灣歷史重返未來</h1>
+      <p class="story-intro">
+        某天你只是隨手啟動實驗室裡一台老舊的時空羅盤，一道強光閃過，<strong>你竟然不小心穿越到了過去的台灣！</strong>時空裂縫在你身後閉合，想要<strong>回到未來</strong>，你必須<strong>由南向北</strong>走過四個歷史關卡，向四位真實歷史人物證明你對台灣歷史的了解，重新啟動返回未來的時空通道！
+      </p>
+
+      <div class="gender-box">
+        <h3>🧑 選擇你的旅人身分</h3>
+        <div class="gender-buttons">
+          <button type="button" id="gender-male" class="gender-btn active" data-gender="male">👦 男生旅人</button>
+          <button type="button" id="gender-female" class="gender-btn" data-gender="female">👧 女生旅人</button>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <h3>📜 穿越生存與返航規則</h3>
+        <ul>
+          <li><strong>探索與視角：</strong>點擊島嶼地面移動、拖曳旋轉視角、滾輪縮放。</li>
+          <li><strong>與歷史人物對話：</strong>靠近發光光環中的歷史人物後，點擊角色開始對話與答題。</li>
+          <li><strong>回到未來的代價：</strong>全場共有 <strong>4 次答錯機會</strong>；若機會用盡，時空能量潰散，你將永遠留在過去無法生還！</li>
+        </ul>
+      </div>
+      <button id="start-game-btn" class="action-btn primary">啟動時空羅盤・尋找回到未來的線索</button>
+    </div>
+  </div>
+
+  <div id="dialogue-panel" class="hidden">
+    <div class="dialogue-header"><span id="char-title">鄭成功</span></div>
+    <p id="dialogue-text">對話內容...</p>
+    <div id="hint-box" class="hidden"></div>
+    <div id="options-container"></div>
+  </div>
+
+  <div id="ending-modal" class="modal-overlay hidden">
+    <div class="modal-card ending-card">
+      <h2 id="ending-title">結局標題</h2>
+      <p id="ending-story" class="ending-story"></p>
+      <h3>📚 本次穿越題目與歷史講解</h3>
+      <div id="review-list"></div>
+      <button id="restart-btn" class="action-btn primary">再次嘗試穿越回未來</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
